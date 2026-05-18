@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enigma Otiliei - O capodoperă a realismului balzacian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Vintage Academia (Stone/Sepia tones: bg-stone-100, text-stone-800, accents of amber-900 and amber-700) -->
+    <!-- Application Structure Plan: Structură de tip 'Interactive Dashboard' împărțită în 4 secțiuni tematice (Context, Arhitectură, Tipologii, Concluzii). Această structură permite utilizatorului să exploreze non-liniar complexitatea romanului. Navigarea superioară menține orientarea. S-a ales o abordare vizuală axată pe 'carduri' pentru lizibilitate și o secțiune interactivă dedicată personajelor pentru a facilita înțelegerea tipologiilor realiste. -->
+    <!-- Visualization & Content Choices: 1. Radar Chart (Chart.js) pentru Personaje: Ilustrează vizual 'tipologiile' (lăcomie, rațiune, etc.) - oferă o metodă de comparare imediată a trăsăturilor balzaciene. 2. Tab-uri de navigare (Vanilla JS): Segmentează discursul lung în bucăți asimilabile. 3. Carduri interactive pentru argumentele realismului: Organizează clar ideile tehnice (simetrie, narator). Biblioteca: Chart.js. Nu s-a folosit SVG/Mermaid, s-au folosit caractere Unicode pentru iconografie. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+        
+        body {
+            font-family: 'Lora', serif;
+            background-color: #f5f5f0;
+            color: #292524;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 500px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 450px;
+            }
+        }
+
+        .nav-btn.active {
+            border-bottom: 2px solid #78350f;
+            color: #78350f;
+            font-weight: 600;
+        }
+
+        .char-card {
+            transition: all 0.3s ease;
+        }
+        
+        .char-card:hover, .char-card.active-char {
+            background-color: #fef3c7;
+            border-color: #b45309;
+            transform: translateY(-2px);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <header class="bg-stone-900 text-stone-100 py-8 px-4 shadow-md z-10 sticky top-0">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-2 tracking-wide font-heading">„Enigma Otiliei”</h1>
+            <p class="text-lg md:text-xl text-stone-300 italic">O capodoperă a realismului balzacian de George Călinescu</p>
+        </div>
+        <nav class="max-w-5xl mx-auto mt-6 flex flex-wrap justify-center gap-2 md:gap-6">
+            <button onclick="switchTab('context')" class="nav-btn active px-4 py-2 text-stone-300 hover:text-white transition-colors">📖 Context & Rezumat</button>
+            <button onclick="switchTab('arhitectura')" class="nav-btn px-4 py-2 text-stone-300 hover:text-white transition-colors">🏛️ Arhitectură & Realism</button>
+            <button onclick="switchTab('personaje')" class="nav-btn px-4 py-2 text-stone-300 hover:text-white transition-colors">🎭 Tipologii Umane</button>
+            <button onclick="switchTab('concluzii')" class="nav-btn px-4 py-2 text-stone-300 hover:text-white transition-colors">🖋️ Stil & Concluzii</button>
+        </nav>
+    </header>
+
+    <main class="flex-grow p-4 md:p-8 max-w-6xl mx-auto w-full">
+
+        <section id="context" class="tab-content fade-in block">
+            <div class="mb-8 border-b border-stone-300 pb-4">
+                <h2 class="text-3xl text-amber-900 font-heading font-bold mb-2">Introducere în Universul Călinescian</h2>
+                <p class="text-lg leading-relaxed">Această secțiune plasează romanul în contextul său istoric și literar, oferind o privire de ansamblu asupra firului narativ. Este punctul de plecare pentru a înțelege Bucureștiul interbelic și forțele care animă personajele.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-200">
+                    <div class="text-4xl mb-4 text-amber-700">🕰️</div>
+                    <h3 class="text-xl font-bold text-stone-800 mb-3 font-heading">Date despre roman</h3>
+                    <ul class="space-y-3">
+                        <li><strong class="text-amber-900">Anul publicării:</strong> 1938 (Perioada interbelică).</li>
+                        <li><strong class="text-amber-900">Titlu inițial:</strong> „Părinții Otiliei” - un titlu care sublinia direct tema paternității și mediul familial.</li>
+                        <li><strong class="text-amber-900">Specie literară:</strong> 
+                            <ul class="list-disc ml-6 mt-1 text-stone-600">
+                                <li>Roman realist de tip balzacian (inspirat de Honoré de Balzac).</li>
+                                <li>Roman citadin (acțiunea are loc exclusiv la oraș, în București).</li>
+                                <li>Bildungsroman (urmărește procesul formării unui tânăr – Felix).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-200">
+                    <div class="text-4xl mb-4 text-amber-700">📜</div>
+                    <h3 class="text-xl font-bold text-stone-800 mb-3 font-heading">Rezumatul Firului Narativ</h3>
+                    <p class="mb-3">Acțiunea se desfășoară la începutul secolului XX și urmărește <strong>două planuri principale</strong>:</p>
+                    <ol class="list-decimal ml-5 space-y-2 text-stone-700">
+                        <li><strong>Maturizarea lui Felix Sima:</strong> Un tânăr orfan care vine în capitală pentru a studia medicina, luptând să-și construiască o carieră prin propriile forțe.</li>
+                        <li><strong>Lupta pentru avere:</strong> Războiul meschin și adesea tragicomic al clanului Tulea de a pune mâna pe moștenirea bătrânului avar, Costache Giurgiuveanu.</li>
+                    </ol>
+                    <p class="mt-4 italic border-l-4 border-amber-700 pl-3">În centrul tuturor intrigilor se află <strong>Otilia</strong>, o tânără imprevizibilă, pusă în fața unei alegeri: iubirea pură, idealistă a lui Felix, sau siguranța financiară oferită de maturul Pascalopol.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="arhitectura" class="tab-content fade-in hidden">
+            <div class="mb-8 border-b border-stone-300 pb-4">
+                <h2 class="text-3xl text-amber-900 font-heading font-bold mb-2">Construcția unei Lumi Verosimile</h2>
+                <p class="text-lg leading-relaxed">Aici explorăm structura tehnică a romanului și argumentele care îl definesc drept o operă fundamental realistă. Modul în care este scrisă cartea reflectă rigiditatea și legile stricte ale societății pe care o descrie.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+                <div class="bg-stone-200 p-5 rounded border border-stone-300 text-center">
+                    <div class="text-3xl mb-2">📚</div>
+                    <h4 class="font-bold text-lg mb-1">20 de Capitole</h4>
+                    <p class="text-sm">Structură clară, matematică, capitole fără titlu, marcând fluxul continuu al vieții citadine.</p>
+                </div>
+                <div class="bg-stone-200 p-5 rounded border border-stone-300 text-center">
+                    <div class="text-3xl mb-2">🔁</div>
+                    <h4 class="font-bold text-lg mb-1">Simetrie Circulară</h4>
+                    <p class="text-sm">Romanul începe și se termină cu aceeași imagine: descrierea străzii Antim și a casei lui moș Costache.</p>
+                </div>
+                <div class="bg-stone-200 p-5 rounded border border-stone-300 text-center">
+                    <div class="text-3xl mb-2">🛤️</div>
+                    <h4 class="font-bold text-lg mb-1">Planuri Paralele</h4>
+                    <p class="text-sm">Istoria moștenirii se împletește perfect cu destinul tinerilor (Felix și Otilia).</p>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold text-stone-800 mb-6 font-heading border-l-4 border-amber-900 pl-4">De ce este un roman realist? (Argumente)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded shadow-sm border-t-4 border-amber-700">
+                    <h4 class="font-bold text-lg mb-2 text-amber-900">1. Teme Specifice Realismului</h4>
+                    <p>Tratează exhaustiv <strong>tema banului</strong> (moștenirea, degradarea umană din cauza lăcomiei) și <strong>tema paternității</strong> (Costache, un tată incapabil să asigure viitorul fiicei sale vitrege).</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm border-t-4 border-amber-700">
+                    <h4 class="font-bold text-lg mb-2 text-amber-900">2. Verosimilitatea (Iluzia realității)</h4>
+                    <p>Descrie cu o precizie arhitecturală Bucureștiul interbelic. Sunt menționate străzi reale, se detaliază arhitectura caselor și designul interioarelor pentru a oferi un cadru autentic.</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm border-t-4 border-amber-700">
+                    <h4 class="font-bold text-lg mb-2 text-amber-900">3. Naratorul Obiectiv</h4>
+                    <p>Relatarea se face din perspectiva unui narator obiectiv, omniscient (care știe absolut totul despre personaje) și omniprezent, folosind exclusiv persoana a III-a.</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm border-t-4 border-amber-700">
+                    <h4 class="font-bold text-lg mb-2 text-amber-900">4. Determinismul Mediului</h4>
+                    <p>Comportamentul, caracterul și alegerile personajelor sunt strict influențate de mediul social în care trăiesc și, mai ales, de situația lor financiară și materială.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="personaje" class="tab-content fade-in hidden">
+            <div class="mb-8 border-b border-stone-300 pb-4">
+                <h2 class="text-3xl text-amber-900 font-heading font-bold mb-2">Comedia Umană: Tipologii Balzaciene</h2>
+                <p class="text-lg leading-relaxed">În spirit realist-balzacian, personajele sunt dominate de o trăsătură principală de caracter, devenind adevărate "tipuri" umane. Interacționați cu profilurile de mai jos pentru a le vizualiza profilul psihologic și motivul acțiunilor lor în cursa pentru moștenire.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="w-full lg:w-1/2 flex flex-col justify-center">
+                    <div class="bg-white p-4 rounded shadow border border-stone-200">
+                        <h3 class="text-center font-heading font-bold text-xl mb-4 text-stone-800">Profil Psihologic / Motorul Acțiunii</h3>
+                        <div class="chart-container">
+                            <canvas id="characterChart"></canvas>
+                        </div>
+                        <p class="text-xs text-center text-stone-500 mt-4">*Valori estimative pe baza analizei trăsăturilor dominante din roman.</p>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 flex flex-col gap-4">
+                    <h3 class="font-heading font-bold text-2xl text-amber-900 mb-2">Selectați un personaj:</h3>
+                    
+                    <button onclick="updateCharacterDisplay('stanica', this)" class="char-card active-char text-left bg-white p-4 rounded border border-stone-300 cursor-pointer">
+                        <h4 class="font-bold text-lg text-amber-800">Stănică Rațiu (Tipul parvenitului)</h4>
+                        <p class="text-sm mt-1 text-stone-600">Considerat cel mai „viu” și realist personaj. Demagog perfect, speculează slăbiciuni, fură banii bătrânului pentru o carieră politică și o căsătorie avantajoasă.</p>
+                    </button>
+
+                    <button onclick="updateCharacterDisplay('aglae', this)" class="char-card text-left bg-white p-4 rounded border border-stone-300 cursor-pointer">
+                        <h4 class="font-bold text-lg text-amber-800">Aglae Tulea („Baba absolută”)</h4>
+                        <p class="text-sm mt-1 text-stone-600">Realistă prin răutatea pur umană, stârnită de frica pierderii averii. Meschinăria burgheziei, dominatoare, o jignește constant pe Otilia.</p>
+                    </button>
+
+                    <button onclick="updateCharacterDisplay('costache', this)" class="char-card text-left bg-white p-4 rounded border border-stone-300 cursor-pointer">
+                        <h4 class="font-bold text-lg text-amber-800">Costache Giurgiuveanu (Tipul avarului)</h4>
+                        <p class="text-sm mt-1 text-stone-600">Avarul iubitor. Își iubește sincer fiica vitregă (Otilia), dar este prea dominat de zgârcenie pentru a-i asigura financiar viitorul.</p>
+                    </button>
+
+                    <button onclick="updateCharacterDisplay('felix', this)" class="char-card text-left bg-white p-4 rounded border border-stone-300 cursor-pointer">
+                        <h4 class="font-bold text-lg text-amber-800">Felix Sima (Intelectualul ambițios)</h4>
+                        <p class="text-sm mt-1 text-stone-600">Personajul care demonstrează triumful educației. Aruncat într-un mediu toxic, înțelege că munca, voința și succesul profesional te salvează.</p>
+                    </button>
+                    
+                    <button onclick="updateCharacterDisplay('otilia', this)" class="char-card text-left bg-white p-4 rounded border border-stone-300 cursor-pointer">
+                        <h4 class="font-bold text-lg text-amber-800">Otilia Mărculescu (Tipul cochetei)</h4>
+                        <p class="text-sm mt-1 text-stone-600">Tânăra misterioasă, imprevizibilă, simbolul feminității în devenire, forțată să aleagă pragmatismul în detrimentul iubirii tinerești.</p>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-stone-900 text-stone-100 p-6 rounded-lg shadow-lg">
+                <h3 class="text-xl font-bold font-heading mb-2 text-amber-400">💡 Lecția lui Felix Sima (Personajul Preferat)</h3>
+                <p class="italic">"M-a impresionat determinarea lui extraordinară. Felix ne dă o lecție vitală: prin voință, muncă și educație, te poți salva. Într-o lume guvernată exclusiv de bani și interese, el a înțeles că rațiunea și succesul profesional asumat sunt singurele fundații solide."</p>
+            </div>
+        </section>
+
+        <section id="concluzii" class="tab-content fade-in hidden">
+            <div class="mb-8 border-b border-stone-300 pb-4">
+                <h2 class="text-3xl text-amber-900 font-heading font-bold mb-2">Stil Literar, Viziune și Verdict Final</h2>
+                <p class="text-lg leading-relaxed">Secțiunea finală analizează uneltele literare folosite de George Călinescu, perspectiva criticilor literari și concluziile majore extrase din această frescă a societății românești de la începutul secolului XX.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                <div class="bg-white p-6 border border-stone-200 rounded shadow-sm">
+                    <h3 class="text-2xl font-bold font-heading mb-4 text-stone-800">✒️ Limbajul Textului</h3>
+                    <ul class="space-y-4 text-stone-700">
+                        <li><strong>Stil Obiectiv:</strong> Detașat, precis, cu nuanțe academice și neoclasice.</li>
+                        <li><strong>Aforisme, nu proverbe:</strong> Spre deosebire de romanele rurale (ex: „Ion”), lipsesc proverbele populare. G. Călinescu folosește maxime intelectuale: <br> <span class="italic bg-stone-100 p-2 block mt-2 text-stone-600 border-l-2 border-amber-500">„O fată e un stâlp de telegraf: poți să te rezemi de el, dar nu poți vorbi cu el”</span></li>
+                        <li><strong>Franțuzisme:</strong> Lexic specific mediului citadin, burghez.</li>
+                        <li><strong>Tehnica detaliului:</strong> Descrierile sunt minuțioase (case, îmbrăcăminte), deoarece mediul fizic reflectă strict caracterul personajului.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 border border-stone-200 rounded shadow-sm">
+                    <h3 class="text-2xl font-bold font-heading mb-4 text-stone-800">🗣️ Critica Literară</h3>
+                    <div class="space-y-6">
+                        <blockquote class="pl-4 border-l-4 border-stone-800">
+                            <p class="italic text-lg text-stone-700 mb-2">„Enigma Otiliei este un roman balzacian, cu trăsături clasice și romantice.”</p>
+                            <footer class="font-bold text-amber-900">— Nicolae Manolescu</footer>
+                        </blockquote>
+                        <blockquote class="pl-4 border-l-4 border-stone-800">
+                            <p class="italic text-lg text-stone-700 mb-2">„Autorul creează o «comedie umană» a burgheziei bucureștene, unde toată lumea face o pasiune pentru bani.”</p>
+                            <footer class="font-bold text-amber-900">— Ovid S. Crohmălniceanu</footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-amber-900 text-stone-100 p-8 rounded-xl shadow-xl text-center">
+                <h2 class="text-4xl font-heading font-bold mb-6 text-white">Concluzii Finale</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                    <div class="bg-stone-800 bg-opacity-50 p-5 rounded">
+                        <h4 class="text-xl font-bold mb-2 text-amber-400">O Frescă Socială</h4>
+                        <p class="text-stone-300">Radiografia fidelă, precisă și necruțătoare a societății bucureștene de la începutul secolului XX.</p>
+                    </div>
+                    <div class="bg-stone-800 bg-opacity-50 p-5 rounded">
+                        <h4 class="text-xl font-bold mb-2 text-amber-400">Capodoperă Realistă</h4>
+                        <p class="text-stone-300">Realismul atinge apogeul prin naratorul obiectiv, tehnica detaliului și tipologiile umane memorabile.</p>
+                    </div>
+                    <div class="bg-stone-800 bg-opacity-50 p-5 rounded">
+                        <h4 class="text-xl font-bold mb-2 text-amber-400">Triumful Educației</h4>
+                        <p class="text-stone-300">Destinul lui Felix dovedește clar că munca, rațiunea și inteligența te pot salva într-o lume coruptă de bani.</p>
+                    </div>
+                </div>
+                <p class="mt-8 text-xl italic font-heading text-stone-300 max-w-3xl mx-auto border-t border-stone-600 pt-6">"Nu este doar o poveste despre lăcomie, ci un ghid despre cum să te maturizezi, să îți alegi prioritățile în viață și să înțelegi psihologia umană."</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 text-center py-6 mt-8">
+        <p class="text-sm">Analiză Interactivă - Prezentare Literară „Enigma Otiliei”</p>
+        <p class="text-sm mt-2 text-stone-300">Creat de: <strong>Dodita Mihaela</strong></p>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('active', 'border-b', 'border-amber-900', 'font-bold');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(tabId).classList.add('block');
+            event.currentTarget.classList.add('active');
+        }
+
+        const characterData = {
+            stanica: {
+                label: 'Stănică Rațiu',
+                data: [10, 7, 6, 10, 1],
+                color: 'rgba(217, 119, 6, 0.7)',
+                borderColor: 'rgb(180, 83, 9)'
+            },
+            aglae: {
+                label: 'Aglae Tulea',
+                data: [10, 5, 10, 7, 0],
+                color: 'rgba(153, 27, 27, 0.7)',
+                borderColor: 'rgb(127, 29, 29)'
+            },
+            costache: {
+                label: 'Costache Giurgiuveanu',
+                data: [9, 4, 3, 2, 6],
+                color: 'rgba(87, 83, 78, 0.7)',
+                borderColor: 'rgb(68, 64, 60)'
+            },
+            felix: {
+                label: 'Felix Sima',
+                data: [1, 9, 0, 1, 8],
+                color: 'rgba(3, 105, 161, 0.7)',
+                borderColor: 'rgb(2, 132, 199)'
+            },
+            otilia: {
+                label: 'Otilia Mărculescu',
+                data: [3, 8, 0, 6, 8],
+                color: 'rgba(192, 38, 211, 0.7)',
+                borderColor: 'rgb(162, 28, 175)'
+            }
+        };
+
+        const ctx = document.getElementById('characterChart').getContext('2d');
+        let currentChart;
+
+        function initChart() {
+            currentChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Avariție/Lăcomie', 'Rațiune/Intelect', 'Răutate', 'Manipulare', 'Altruism/Empatie'],
+                    datasets: [{
+                        label: characterData.stanica.label,
+                        data: characterData.stanica.data,
+                        backgroundColor: characterData.stanica.color,
+                        borderColor: characterData.stanica.borderColor,
+                        borderWidth: 2,
+                        pointBackgroundColor: characterData.stanica.borderColor
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                            grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                            pointLabels: {
+                                font: { family: "'Lora', serif", size: 12 },
+                                color: '#292524'
+                            },
+                            ticks: {
+                                min: 0, max: 10, stepSize: 2, display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { family: "'Lora', serif" } }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(41, 37, 36, 0.9)',
+                            titleFont: { family: "'Lora', serif" },
+                            bodyFont: { family: "'Lora', serif" }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateCharacterDisplay(charKey, buttonEl) {
+            document.querySelectorAll('.char-card').forEach(el => {
+                el.classList.remove('active-char', 'bg-amber-50');
+            });
+            buttonEl.classList.add('active-char', 'bg-amber-50');
+
+            const newData = characterData[charKey];
+            currentChart.data.datasets[0].label = newData.label;
+            currentChart.data.datasets[0].data = newData.data;
+            currentChart.data.datasets[0].backgroundColor = newData.color;
+            currentChart.data.datasets[0].borderColor = newData.borderColor;
+            currentChart.data.datasets[0].pointBackgroundColor = newData.borderColor;
+            currentChart.update();
+        }
+
+        window.onload = function() {
+            initChart();
+        };
+    </script>
+</body>
+</html>
